@@ -91,46 +91,46 @@ public class OrderManager {
         }
 
         double discount = 0;
-        if (customer.customerType == 1) {
-            discount = 0;
-        } else if (customer.customerType == 2) {
-            discount = subtotal * 0.05;
-        } else if (customer.customerType == 3) {
-            discount = subtotal * 0.10;
-            if (subtotal > 1000000) {
-                discount = subtotal * 0.15;
+        if (customer.customerType == SystemConstants.CUSTOMER_REGULAR) {
+            discount = subtotal * SystemConstants.REGULAR_DISCOUNT_RATE;
+        } else if (customer.customerType == SystemConstants.CUSTOMER_MEMBER) {
+            discount = subtotal * SystemConstants.MEMBER_DISCOUNT_RATE;
+        } else if (customer.customerType == SystemConstants.CUSTOMER_VIP) {
+            discount = subtotal * SystemConstants.VIP_DISCOUNT_RATE;
+            if (subtotal > SystemConstants.VIP_THRESHOLD_HIGH) {
+                discount = subtotal * SystemConstants.VIP_DISCOUNT_RATE_HIGH;
             }
-        } else if (customer.customerType == 4) {
-            discount = subtotal * 0.08;
-            if (subtotal > 5000000) {
-                discount = subtotal * 0.12;
+        } else if (customer.customerType == SystemConstants.CUSTOMER_CORPORATE) {
+            discount = subtotal * SystemConstants.CORPORATE_DISCOUNT_RATE;
+            if (subtotal > SystemConstants.CORPORATE_THRESHOLD_HIGH) {
+                discount = subtotal * SystemConstants.CORPORATE_DISCOUNT_RATE_HIGH;
             }
         }
 
         if (couponCode != null && !couponCode.isEmpty()) {
             if (couponCode.equals("DISKON10")) {
-                discount += subtotal * 0.10;
+                discount += subtotal * SystemConstants.DISKON10_COUPON_DISCOUNT_RATE;
             } else if (couponCode.equals("DISKON20")) {
-                discount += subtotal * 0.20;
+                discount += subtotal * SystemConstants.DISKON20_COUPON_DISCOUNT_RATE;
             } else if (couponCode.equals("FREESHIP")) {
                 // free shipping handled below
             } else if (couponCode.equals("NEWUSER")) {
                 if (customer.yearJoined == Calendar.getInstance().get(Calendar.YEAR)) {
-                    discount += subtotal * 0.15;
+                    discount += subtotal * SystemConstants.NEWUSER_COUPON_DISCOUNT_RATE;
                 }
             }
         }
 
         double shipping = 0;
         if (shippingMethod.equals("REGULAR")) {
-            shipping = totalWeight * 5000;
-            if (shipping < 15000) shipping = 15000;
+            shipping = totalWeight * SystemConstants.SHIPPING_REGULAR_RATE;
+            if (shipping < SystemConstants.SHIPPING_REGULAR_MIN) shipping = SystemConstants.SHIPPING_REGULAR_MIN;
         } else if (shippingMethod.equals("EXPRESS")) {
-            shipping = totalWeight * 10000;
-            if (shipping < 25000) shipping = 25000;
+            shipping = totalWeight * SystemConstants.SHIPPING_EXPRESS_RATE;
+            if (shipping < SystemConstants.SHIPPING_EXPRESS_MIN) shipping = SystemConstants.SHIPPING_EXPRESS_MIN;
         } else if (shippingMethod.equals("OVERNIGHT")) {
-            shipping = totalWeight * 20000;
-            if (shipping < 50000) shipping = 50000;
+            shipping = totalWeight * SystemConstants.SHIPPING_OVERNIGHT_RATE;
+            if (shipping < SystemConstants.SHIPPING_OVERNIGHT_MIN) shipping = SystemConstants.SHIPPING_OVERNIGHT_MIN;
         } else if (shippingMethod.equals("PICKUP")) {
             shipping = 0;
         }
@@ -138,18 +138,18 @@ public class OrderManager {
             shipping = 0;
         }
 
-        double tax = (subtotal - discount) * 0.11;
+        double tax = (subtotal - discount) * SystemConstants.TAX_RATE;
         double total = subtotal - discount + shipping + tax;
 
         boolean paymentSuccess = false;
         if (paymentType.equals("CASH")) {
             paymentSuccess = true;
         } else if (paymentType.equals("CREDIT_CARD")) {
-            paymentSuccess = total <= 100000000;
+            paymentSuccess = total <= SystemConstants.CREDIT_CARD_LIMIT;
         } else if (paymentType.equals("BANK_TRANSFER")) {
             paymentSuccess = true;
         } else if (paymentType.equals("E_WALLET")) {
-            paymentSuccess = total <= 20000000;
+            paymentSuccess = total <= SystemConstants.E_WALLET_LIMIT;
         } else {
             logger.log("Unknown payment type: " + paymentType);
             return null;
