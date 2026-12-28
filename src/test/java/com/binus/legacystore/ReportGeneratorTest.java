@@ -15,20 +15,20 @@ class ReportGeneratorTest {
     void generateReports_summarizeOrdersCustomersAndInventory() {
         Customer regular = new Customer(1, "Alice", "alice@mail.com", 1);
         Customer vip = new Customer(3, "Carol", "carol@mail.com", 3);
-        vip.totalSpent = 200_000;
+        vip.setTotalSpent(200_000);
 
         Order paid = new Order();
-        paid.orderId = 1001;
-        paid.status = "PAID";
-        paid.total = 200_000;
-        paid.discount = 10_000;
-        paid.tax = 20_000;
-        paid.shipping = 15_000;
+        paid.setOrderId(1001);
+        paid.setStatus("PAID");
+        paid.setTotal(200_000);
+        paid.setDiscount(10_000);
+        paid.setTax(20_000);
+        paid.setShipping(15_000);
 
         Order cancelled = new Order();
-        cancelled.orderId = 1002;
-        cancelled.status = "CANCELLED";
-        cancelled.total = 500_000;
+        cancelled.setOrderId(1002);
+        cancelled.setStatus("CANCELLED");
+        cancelled.setTotal(500_000);
 
         Product outOfStock = new Product(1, "SoldOut", 50_000, 1, 1.0, 0);
         Product lowStock = new Product(2, "Few", 100_000, 2, 1.0, 5);

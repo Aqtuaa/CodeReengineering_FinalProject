@@ -11,23 +11,23 @@ class InvoiceTest {
     @Test
     void generateInvoice_andReceipt_containKeyDetails() {
         Customer vip = new Customer(3, "Carol", "carol@mail.com", 3);
-        vip.address = new Address("Jl. Anggrek 1", "Jakarta", "11480", "Indonesia");
+        vip.setAddress(new Address("Jl. Anggrek 1", "Jakarta", "11480", "Indonesia"));
 
         Order order = new Order();
-        order.orderId = 1001;
-        order.subtotal = 100_000;
-        order.discount = 10_000;
-        order.shipping = 15_000;
-        order.tax = 9_900;
-        order.total = 114_900;
-        order.paymentType = "CASH";
-        order.shippingMethod = "REGULAR";
-        order.status = "PAID";
-        order.isGift = true;
-        order.giftMessage = "Enjoy!";
+        order.setOrderId(1001);
+        order.setSubtotal(100_000);
+        order.setDiscount(10_000);
+        order.setShipping(15_000);
+        order.setTax(9_900);
+        order.setTotal(114_900);
+        order.setPaymentType("CASH");
+        order.setShippingMethod("REGULAR");
+        order.setStatus("PAID");
+        order.setGift(true);
+        order.setGiftMessage("Enjoy!");
 
         OrderItem item = new OrderItem(1, "Mouse", 1, 100_000);
-        order.items.add(item);
+        order.getItems().add(item);
 
         String inv = invoice.generateInvoice(order, vip);
         assertTrue(inv.contains("Invoice #: INV-1001"));

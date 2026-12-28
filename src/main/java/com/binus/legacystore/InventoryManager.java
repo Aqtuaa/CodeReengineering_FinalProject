@@ -12,7 +12,7 @@ public class InventoryManager {
 
 	public Product findById(int productId) {
 		for (Product p : products) {
-			if (p.productId == productId) {
+			if (p.getProductId() == productId) {
 				return p;
 			}
 		}
@@ -21,20 +21,20 @@ public class InventoryManager {
 
 	public boolean isInStock(int productId, int quantity) {
 		Product p = findById(productId);
-		return p != null && p.stockQuantity >= quantity;
+		return p != null && p.getStockQuantity() >= quantity;
 	}
 
 	public void reduceStock(int productId, int quantity) {
 		Product p = findById(productId);
 		if (p != null) {
-			p.stockQuantity = p.stockQuantity - quantity;
+			p.setStockQuantity(p.getStockQuantity() - quantity);
 		}
 	}
 
 	public void restoreStock(int productId, int quantity) {
 		Product p = findById(productId);
 		if (p != null) {
-			p.stockQuantity = p.stockQuantity + quantity;
+			p.setStockQuantity(p.getStockQuantity() + quantity);
 		}
 	}
 
@@ -43,7 +43,7 @@ public class InventoryManager {
 		if (p == null) {
 			return 0;
 		}
-		return p.stockQuantity;
+		return p.getStockQuantity();
 	}
 
 	public List<Product> getAllProducts() {

@@ -1,10 +1,10 @@
 package com.binus.legacystore;
 
 public class Address {
-	public String street;
-	public String city;
-	public String postalCode;
-	public String country;
+	private final String street;
+	private final String city;
+	private final String postalCode;
+	private final String country;
 
 	public Address(String street, String city, String postalCode, String country) {
 		super();
@@ -33,4 +33,5 @@ public class Address {
 	public String format(String indent) {
 		return indent + street + "\n" + indent + city + ", " + postalCode + "\n" + indent + country + "\n";
 	}
+
 }
