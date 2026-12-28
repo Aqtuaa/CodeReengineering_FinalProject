@@ -11,10 +11,7 @@ class InvoiceTest {
     @Test
     void generateInvoice_andReceipt_containKeyDetails() {
         Customer vip = new Customer(3, "Carol", "carol@mail.com", 3);
-        vip.street = "Jl. Anggrek 1";
-        vip.city = "Jakarta";
-        vip.postalCode = "11480";
-        vip.country = "Indonesia";
+        vip.address = new Address("Jl. Anggrek 1", "Jakarta", "11480", "Indonesia");
 
         Order order = new Order();
         order.orderId = 1001;
@@ -29,11 +26,7 @@ class InvoiceTest {
         order.isGift = true;
         order.giftMessage = "Enjoy!";
 
-        OrderItem item = new OrderItem();
-        item.productName = "Mouse";
-        item.quantity = 1;
-        item.unitPrice = 100_000;
-        item.subtotal = 100_000;
+        OrderItem item = new OrderItem(1, "Mouse", 1, 100_000);
         order.items.add(item);
 
         String inv = invoice.generateInvoice(order, vip);

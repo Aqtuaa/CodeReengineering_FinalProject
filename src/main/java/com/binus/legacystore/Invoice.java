@@ -24,9 +24,9 @@ public class Invoice {
         sb.append("  ").append(customer.phoneNumber).append("\n");
         sb.append("\n");
         sb.append("Shipping Address:\n");
-        sb.append("  ").append(customer.street).append("\n");
-        sb.append("  ").append(customer.city).append(", ").append(customer.postalCode).append("\n");
-        sb.append("  ").append(customer.country).append("\n");
+        if (customer.address != null) {
+            sb.append(customer.address.format("  "));
+        }
         sb.append("----------------------------------------------------\n");
 
         if (customer.customerType == SystemConstants.CUSTOMER_VIP) {
