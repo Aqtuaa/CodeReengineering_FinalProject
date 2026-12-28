@@ -4,16 +4,16 @@ public class DiscountCalculator {
 
 	public double calculateCustomerDiscount(Customer customer, double subtotal) {
 		double discount = 0;
-		if (customer.getCustomerType() == SystemConstants.CUSTOMER_REGULAR) {
+		if (customer.getCustomerType() == CustomerType.REGULAR) {
 			discount = subtotal * SystemConstants.REGULAR_DISCOUNT_RATE;
-		} else if (customer.getCustomerType() == SystemConstants.CUSTOMER_MEMBER) {
+		} else if (customer.getCustomerType() == CustomerType.MEMBER) {
 			discount = subtotal * SystemConstants.MEMBER_DISCOUNT_RATE;
-		} else if (customer.getCustomerType() == SystemConstants.CUSTOMER_VIP) {
+		} else if (customer.getCustomerType() == CustomerType.VIP) {
 			discount = subtotal * SystemConstants.VIP_DISCOUNT_RATE;
 			if (subtotal > SystemConstants.VIP_THRESHOLD_HIGH) {
 				discount = subtotal * SystemConstants.VIP_DISCOUNT_RATE_HIGH;
 			}
-		} else if (customer.getCustomerType() == SystemConstants.CUSTOMER_CORPORATE) {
+		} else if (customer.getCustomerType() == CustomerType.CORPORATE) {
 			discount = subtotal * SystemConstants.CORPORATE_DISCOUNT_RATE;
 			if (subtotal > SystemConstants.CORPORATE_THRESHOLD_HIGH) {
 				discount = subtotal * SystemConstants.CORPORATE_DISCOUNT_RATE_HIGH;
@@ -38,12 +38,12 @@ public class DiscountCalculator {
 			}
 			return 0;
 		} else if (couponCode.equals("VIPONLY")) {
-			if (customer.getCustomerType() == SystemConstants.CUSTOMER_VIP) {
+			if (customer.getCustomerType() == CustomerType.VIP) {
 				return subtotal * SystemConstants.VIPONLY_COUPON_DISCOUNT_RATE;
 			}
 			return 0;
 		} else if (couponCode.equals("CORPORATE5")) {
-			if (customer.getCustomerType() == SystemConstants.CUSTOMER_CORPORATE) {
+			if (customer.getCustomerType() == CustomerType.CORPORATE) {
 				return subtotal * SystemConstants.CORPORATE5_COUPON_DISCOUNT_RATE;
 			}
 			return 0;

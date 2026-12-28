@@ -7,10 +7,10 @@ import static org.junit.jupiter.api.Assertions.*;
 class DiscountCalculatorTest {
 
     private final DiscountCalculator calculator = new DiscountCalculator();
-    private final Customer regular = new Customer(1, "Alice", "a@mail.com", 1);
-    private final Customer member = new Customer(2, "Bob", "b@mail.com", 2);
-    private final Customer vip = new Customer(3, "Carol", "c@mail.com", 3);
-    private final Customer corporate = new Customer(4, "Corp", "d@mail.com", 4);
+    private final Customer regular = new Customer(1, "Alice", "a@mail.com", CustomerType.REGULAR);
+    private final Customer member = new Customer(2, "Bob", "b@mail.com", CustomerType.MEMBER);
+    private final Customer vip = new Customer(3, "Carol", "c@mail.com", CustomerType.VIP);
+    private final Customer corporate = new Customer(4, "Corp", "d@mail.com", CustomerType.CORPORATE);
 
     @Test
     void calculateCustomerDiscount_respectsTypeAndThresholds() {

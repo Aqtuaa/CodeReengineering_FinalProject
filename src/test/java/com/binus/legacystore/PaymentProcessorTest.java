@@ -7,7 +7,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class PaymentProcessorTest {
 
     private final PaymentProcessor processor = new PaymentProcessor();
-    private final Customer customer = new Customer(1, "Alice", "alice@mail.com", 1);
+    private final Customer customer = new Customer(1, "Alice", "alice@mail.com", CustomerType.REGULAR);
 
     @Test
     void processPayment_validTypes_followLegacyLimits() {

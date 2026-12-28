@@ -20,44 +20,50 @@ public class OrderManager {
 
 	private EmailService emailService = new EmailService();
 	private Logger logger = new Logger("[ORDER]");
-
+	
 	public Order createOrder(int customerId, Map<Integer, Integer> productQuantities, String paymentType,
 			String shippingMethod, String couponCode, boolean isGift, String giftMessage) {
+		OrderRequest request = new OrderRequest(customerId, productQuantities, paymentType, shippingMethod, couponCode,
+				isGift, giftMessage);
+		return createOrder(request);
+	}
 
-		Customer customer = findValidCustomer(customerId);
+	public Order createOrder(OrderRequest request) {
+
+		Customer customer = findValidCustomer(request.getCustomerId());
 		if (customer == null) {
 			return null;
 		}
 
 		Order order = new Order();
 		order.setOrderId(nextOrderId++);
-		order.setCustomerId(customerId);
+		order.setCustomerId(request.getCustomerId());
 
-		double totalWeight = buildOrderItems(order, productQuantities);
+		double totalWeight = buildOrderItems(order, request.getProductQuantities());
 		if (order.getItems().isEmpty()) {
 			logger.log("ERROR: No valid items in order");
 			return null;
 		}
 
 		double subtotal = order.calculateSubtotal();
-		double discount = calculateTotalDiscount(customer, subtotal, couponCode);
-		double shipping = calculateFinalShipping(shippingMethod, totalWeight, couponCode);
+		double discount = calculateTotalDiscount(customer, subtotal, request.getCouponCode());
+		double shipping = calculateFinalShipping(request.getShippingMethod(), totalWeight, request.getCouponCode());
 		double tax = (subtotal - discount) * SystemConstants.TAX_RATE;
 		double total = subtotal - discount + shipping + tax;
 
-		if (!isKnownPaymentType(paymentType)) {
-			logger.log("Unknown payment type: " + paymentType);
+		if (!isKnownPaymentType(request.getPaymentType())) {
+			logger.log("Unknown payment type: " + request.getPaymentType());
 			return null;
 		}
 
-		if (!paymentProcessor.processPayment(paymentType, customer, total)) {
+		if (!paymentProcessor.processPayment(request.getPaymentType(), customer, total)) {
 			restoreOrderStock(order);
 			logger.log("Payment failed for order");
 			return null;
 		}
 
-		finalizeOrder(order, customer, subtotal, discount, shipping, tax, total, paymentType, shippingMethod,
-				couponCode, isGift, giftMessage);
+		finalizeOrder(order, customer, subtotal, discount, shipping, tax, total, request.getPaymentType(), request.getShippingMethod(),
+				request.getCouponCode(), request.isGift(), request.getGiftMessage());
 		return order;
 	}
 

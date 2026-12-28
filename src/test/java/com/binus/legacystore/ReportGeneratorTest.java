@@ -13,8 +13,8 @@ class ReportGeneratorTest {
 
     @Test
     void generateReports_summarizeOrdersCustomersAndInventory() {
-        Customer regular = new Customer(1, "Alice", "alice@mail.com", 1);
-        Customer vip = new Customer(3, "Carol", "carol@mail.com", 3);
+        Customer regular = new Customer(1, "Alice", "alice@mail.com", CustomerType.REGULAR);
+        Customer vip = new Customer(3, "Carol", "carol@mail.com", CustomerType.VIP);
         vip.setTotalSpent(200_000);
 
         Order paid = new Order();

@@ -10,7 +10,7 @@ class InvoiceTest {
 
     @Test
     void generateInvoice_andReceipt_containKeyDetails() {
-        Customer vip = new Customer(3, "Carol", "carol@mail.com", 3);
+        Customer vip = new Customer(3, "Carol", "carol@mail.com", CustomerType.VIP);
         vip.setAddress(new Address("Jl. Anggrek 1", "Jakarta", "11480", "Indonesia"));
 
         Order order = new Order();

@@ -13,7 +13,7 @@ public class Customer {
 
 	private Address address; 
 
-	private int customerType;
+	private CustomerType customerType;
 
 	private double totalSpent;
 	private int yearJoined; 
@@ -27,7 +27,7 @@ public class Customer {
 
 	private List<Integer> orderHistory = new ArrayList<>();
 
-	public Customer(int id, String name, String email, int customerType) {
+	public Customer(int id, String name, String email, CustomerType customerType) {
 		this.setId(id);
 		this.setName(name);
 		this.setEmail(email);
@@ -37,16 +37,16 @@ public class Customer {
 	}
 
 	public String getCustomerTypeLabel() {
-		if (getCustomerType() == SystemConstants.CUSTOMER_REGULAR) {
+		if (getCustomerType() == CustomerType.REGULAR) {
 			return "REGULAR";
 		}
-		if (getCustomerType() == SystemConstants.CUSTOMER_MEMBER) {
+		if (getCustomerType() == CustomerType.MEMBER) {
 			return "MEMBER";
 		}
-		if (getCustomerType() == SystemConstants.CUSTOMER_VIP) {
+		if (getCustomerType() == CustomerType.VIP) {
 			return "VIP";
 		}
-		if (getCustomerType() == SystemConstants.CUSTOMER_CORPORATE) {
+		if (getCustomerType() == CustomerType.CORPORATE) {
 			return "CORPORATE";
 		}
 		return "UNKNOWN";
@@ -108,11 +108,11 @@ public class Customer {
 		this.totalSpent = totalSpent;
 	}
 
-	public int getCustomerType() {
+	public CustomerType getCustomerType() {
 		return customerType;
 	}
 
-	public void setCustomerType(int customerType) {
+	public void setCustomerType(CustomerType customerType) {
 		this.customerType = customerType;
 	}
 

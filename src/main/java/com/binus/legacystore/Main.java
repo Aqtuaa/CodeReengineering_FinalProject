@@ -8,24 +8,24 @@ public class Main {
     public static void main(String[] args) {
         OrderManager manager = new OrderManager();
 
-        Customer alice = new Customer(1, "Alice Wijaya", "alice@example.com", 2);
+        Customer alice = new Customer(1, "Alice Wijaya", "alice@example.com", CustomerType.MEMBER);
         alice.setPhoneNumber("0812-3456-7890");
         alice.setAddress(new Address("Jl. Sudirman No. 1", "Jakarta", "10220", "Indonesia"));
         manager.addCustomer(alice);
 
-        Customer bob = new Customer(2, "Bob Santoso", "bob@example.com", 3);
+        Customer bob = new Customer(2, "Bob Santoso", "bob@example.com", CustomerType.VIP);
         bob.setPhoneNumber("0813-1111-2222");
         bob.setAddress(new Address("Jl. Thamrin No. 5", "Jakarta", "10310", "Indonesia"));
         manager.addCustomer(bob);
 
-        Customer corp = new Customer(3, "PT Maju Jaya", "purchasing@majujaya.co.id", 4);
+        Customer corp = new Customer(3, "PT Maju Jaya", "purchasing@majujaya.co.id", CustomerType.CORPORATE);
         corp.setPhoneNumber("021-555-0000");
         corp.setAddress(new Address("Jl. HR Rasuna Said Kav. 22", "Jakarta", "12950", "Indonesia"));
         corp.setTaxId("01.234.567.8-901.000");
         corp.setContactPerson("Pak Budi");
         manager.addCustomer(corp);
 
-        Customer reguler = new Customer(4, "Citra Dewi", "citra@example.com", 1);
+        Customer reguler = new Customer(4, "Citra Dewi", "citra@example.com", CustomerType.REGULAR);
         reguler.setPhoneNumber("0856-7777-8888");
         reguler.setAddress(new Address("Jl. Margonda Raya No. 100", "Depok", "16424", "Indonesia"));
         manager.addCustomer(reguler);

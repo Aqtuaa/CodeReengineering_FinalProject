@@ -68,10 +68,15 @@ public class ReportGenerator {
 
         for (Customer c : customers) {
             if (c.isActive()) activeCustomers++;
-            if (c.getCustomerType() == SystemConstants.CUSTOMER_REGULAR) regularCount++;
-            else if (c.getCustomerType() == SystemConstants.CUSTOMER_MEMBER) memberCount++;
-            else if (c.getCustomerType() == SystemConstants.CUSTOMER_VIP) vipCount++;
-            else if (c.getCustomerType() == SystemConstants.CUSTOMER_CORPORATE) corporateCount++;
+            if (c.getCustomerType() == CustomerType.REGULAR) {
+                regularCount++;
+            } else if (c.getCustomerType() == CustomerType.MEMBER) {
+                memberCount++;
+            } else if (c.getCustomerType() == CustomerType.VIP) {
+                vipCount++;
+            } else if (c.getCustomerType() == CustomerType.CORPORATE) {
+                corporateCount++;
+            }
         }
 
         sb.append("Total Customers: ").append(totalCustomers).append("\n");

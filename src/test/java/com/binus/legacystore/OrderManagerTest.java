@@ -25,11 +25,11 @@ class OrderManagerTest {
 	void setUp() {
 		manager = new OrderManager();
 
-		regular = new Customer(1, "Alice", "alice@mail.com", 1);
-		member = new Customer(2, "Bob", "bob@mail.com", 2);
-		vip = new Customer(3, "Carol", "carol@mail.com", 3);
-		corporate = new Customer(4, "Corp Inc", "corp@mail.com", 4);
-		inactive = new Customer(5, "Eve", "eve@mail.com", 1);
+		regular = new Customer(1, "Alice", "alice@mail.com", CustomerType.REGULAR);
+		member = new Customer(2, "Bob", "bob@mail.com", CustomerType.MEMBER);
+		vip = new Customer(3, "Carol", "carol@mail.com", CustomerType.VIP);
+		corporate = new Customer(4, "Corp Inc", "corp@mail.com", CustomerType.CORPORATE);
+		inactive = new Customer(5, "Eve", "eve@mail.com", CustomerType.REGULAR);
 		inactive.setActive(false);
 
 		manager.addCustomer(regular);
