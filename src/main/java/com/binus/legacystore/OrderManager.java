@@ -38,7 +38,7 @@ public class OrderManager {
 			return null;
 		}
 
-		double subtotal = calculateSubtotal(order);
+		double subtotal = order.calculateSubtotal();
 		double discount = calculateTotalDiscount(customer, subtotal, couponCode);
 		double shipping = calculateFinalShipping(shippingMethod, totalWeight, couponCode);
 		double tax = (subtotal - discount) * SystemConstants.TAX_RATE;
@@ -93,26 +93,13 @@ public class OrderManager {
 				continue;
 			}
 
-			OrderItem item = new OrderItem();
-			item.productId = productId;
-			item.productName = product.name;
-			item.quantity = quantity;
-			item.unitPrice = product.price;
-			item.subtotal = product.price * quantity;
-			order.items.add(item);
+			OrderItem item = new OrderItem(productId, product.name, quantity, product.price);
+			order.addItem(item);
 
 			totalWeight += product.weight * quantity;
 			inventoryManager.reduceStock(productId, quantity);
 		}
 		return totalWeight;
-	}
-
-	private double calculateSubtotal(Order order) {
-		double subtotal = 0;
-		for (OrderItem item : order.items) {
-			subtotal += item.subtotal;
-		}
-		return subtotal;
 	}
 
 	private double calculateTotalDiscount(Customer customer, double subtotal, String couponCode) {

@@ -39,4 +39,17 @@ public class Order {
         this.orderDate = new Date();
         this.status = "PENDING";
     }
+    
+    public double calculateSubtotal() {
+		double subtotal = 0;
+		for (OrderItem item : this.items) {
+			subtotal += item.subtotal;
+		}
+		this.subtotal = subtotal;
+		return subtotal;
+	}
+    
+    public void addItem(OrderItem item) {
+    	this.items.add(item);
+    }
 }
