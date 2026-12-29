@@ -20,7 +20,7 @@ class InvoiceTest {
         order.setShipping(15_000);
         order.setTax(9_900);
         order.setTotal(114_900);
-        order.setPaymentType("CASH");
+        order.setPaymentType(PaymentType.CASH);
         order.setShippingMethod(ShippingMethod.REGULAR);
         order.setStatus("PAID");
         order.setGift(true);

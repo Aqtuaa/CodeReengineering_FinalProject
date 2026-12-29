@@ -18,7 +18,7 @@ public class Order {
     private double tax;
     private double total;
 
-    private String paymentType;
+    private PaymentType paymentType;
     private ShippingMethod shippingMethod;
     private String status;
 
@@ -141,11 +141,11 @@ public class Order {
 		this.shippingMethod = shippingMethod;
 	}
 
-	public String getPaymentType() {
+	public PaymentType getPaymentType() {
 		return paymentType;
 	}
 
-	public void setPaymentType(String paymentType) {
+	public void setPaymentType(PaymentType paymentType) {
 		this.paymentType = paymentType;
 	}
 

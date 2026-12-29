@@ -5,13 +5,13 @@ import java.util.Map;
 public class OrderRequest {
 	private final int customerId;
 	private final Map<Integer, Integer> productQuantities;
-	private final String paymentType;
+	private final PaymentType paymentType;
 	private final ShippingMethod shippingMethod;
 	private final String couponCode;
 	private final boolean isGift;
 	private final String giftMessage;
 
-	public OrderRequest(int customerId, Map<Integer, Integer> productQuantities, String paymentType,
+	public OrderRequest(int customerId, Map<Integer, Integer> productQuantities, PaymentType paymentType,
 			ShippingMethod shippingMethod, String couponCode, boolean isGift, String giftMessage) {
 		this.customerId = customerId;
 		this.productQuantities = productQuantities;
@@ -30,7 +30,7 @@ public class OrderRequest {
 		return productQuantities;
 	}
 
-	public String getPaymentType() {
+	public PaymentType getPaymentType() {
 		return paymentType;
 	}
 

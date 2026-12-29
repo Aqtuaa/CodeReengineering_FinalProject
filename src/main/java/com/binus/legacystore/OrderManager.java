@@ -21,7 +21,7 @@ public class OrderManager {
 	private EmailService emailService = new EmailService();
 	private Logger logger = new Logger("[ORDER]");
 	
-	public Order createOrder(int customerId, Map<Integer, Integer> productQuantities, String paymentType,
+	public Order createOrder(int customerId, Map<Integer, Integer> productQuantities, PaymentType paymentType,
 			ShippingMethod shippingMethod, String couponCode, boolean isGift, String giftMessage) {
 		OrderRequest request = new OrderRequest(customerId, productQuantities, paymentType, shippingMethod, couponCode,
 				isGift, giftMessage);
@@ -120,9 +120,8 @@ public class OrderManager {
 		return shippingCalculator.calculateShipping(shippingMethod, totalWeight);
 	}
 
-	private boolean isKnownPaymentType(String paymentType) {
-		return paymentType.equals("CASH") || paymentType.equals("CREDIT_CARD") || paymentType.equals("BANK_TRANSFER")
-				|| paymentType.equals("E_WALLET");
+	private boolean isKnownPaymentType(PaymentType paymentType) {
+		return paymentType != null;
 	}
 
 	private void restoreOrderStock(Order order) {
@@ -132,7 +131,7 @@ public class OrderManager {
 	}
 
 	private void finalizeOrder(Order order, Customer customer, double subtotal, double discount, double shipping,
-			double tax, double total, String paymentType, ShippingMethod shippingMethod, String couponCode, boolean isGift,
+			double tax, double total, PaymentType paymentType, ShippingMethod shippingMethod, String couponCode, boolean isGift,
 			String giftMessage) {
 		order.setSubtotal(subtotal);
 		order.setDiscount(discount);
