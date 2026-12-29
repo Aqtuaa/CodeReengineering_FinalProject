@@ -1,25 +1,26 @@
 package com.binus.legacystore;
 
+import java.util.EnumMap;
+import java.util.Map;
+
 public class DiscountCalculator {
 
+	private final Map<CustomerType, CustomerTierPolicy> tierPolicies;
+
+	public DiscountCalculator() {
+		this.tierPolicies = new EnumMap<>(CustomerType.class);
+		this.tierPolicies.put(CustomerType.REGULAR, new RegularPolicy());
+		this.tierPolicies.put(CustomerType.MEMBER, new MemberPolicy());
+		this.tierPolicies.put(CustomerType.VIP, new VipPolicy());
+		this.tierPolicies.put(CustomerType.CORPORATE, new CorporatePolicy());
+	}
+
 	public double calculateCustomerDiscount(Customer customer, double subtotal) {
-		double discount = 0;
-		if (customer.getCustomerType() == CustomerType.REGULAR) {
-			discount = subtotal * SystemConstants.REGULAR_DISCOUNT_RATE;
-		} else if (customer.getCustomerType() == CustomerType.MEMBER) {
-			discount = subtotal * SystemConstants.MEMBER_DISCOUNT_RATE;
-		} else if (customer.getCustomerType() == CustomerType.VIP) {
-			discount = subtotal * SystemConstants.VIP_DISCOUNT_RATE;
-			if (subtotal > SystemConstants.VIP_THRESHOLD_HIGH) {
-				discount = subtotal * SystemConstants.VIP_DISCOUNT_RATE_HIGH;
-			}
-		} else if (customer.getCustomerType() == CustomerType.CORPORATE) {
-			discount = subtotal * SystemConstants.CORPORATE_DISCOUNT_RATE;
-			if (subtotal > SystemConstants.CORPORATE_THRESHOLD_HIGH) {
-				discount = subtotal * SystemConstants.CORPORATE_DISCOUNT_RATE_HIGH;
-			}
+		CustomerTierPolicy policy = tierPolicies.get(customer.getCustomerType());
+		if (policy == null) {
+			return 0;
 		}
-		return discount;
+		return policy.calculateDiscount(subtotal);
 	}
 
 	public double calculateCouponDiscount(String couponCode, double subtotal, Customer customer) {
