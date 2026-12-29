@@ -50,4 +50,10 @@ public class SystemConstants {
 
 	public static final double CREDIT_CARD_LIMIT = 100000000;
 	public static final double E_WALLET_LIMIT = 20000000;
+	
+	public static final int ESTIMATED_DELIVERY_DAYS_REGULAR = 5;
+	public static final int ESTIMATED_DELIVERY_DAYS_EXPRESS = 2;
+	public static final int ESTIMATED_DELIVERY_DAYS_OVERNIGHT = 1;
+	public static final int ESTIMATED_DELIVERY_DAYS_PICKUP = 0;
+	public static final int ESTIMATED_DELIVERY_DAYS_DEFAULT = 7;
 }

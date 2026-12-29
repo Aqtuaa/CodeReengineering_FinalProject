@@ -1,27 +1,26 @@
 package com.binus.legacystore;
 
+import java.util.EnumMap;
+import java.util.Map;
+
 public class ShippingCalculator {
 
-	public double calculateShipping(String method, double totalWeight) {
-		double cost = 0;
-		if (method.equals("REGULAR")) {
-			cost = totalWeight * SystemConstants.SHIPPING_REGULAR_RATE;
-			if (cost < SystemConstants.SHIPPING_REGULAR_MIN)
-				cost = SystemConstants.SHIPPING_REGULAR_MIN;
-		} else if (method.equals("EXPRESS")) {
-			cost = totalWeight * SystemConstants.SHIPPING_EXPRESS_RATE;
-			if (cost < SystemConstants.SHIPPING_EXPRESS_MIN)
-				cost = SystemConstants.SHIPPING_EXPRESS_MIN;
-		} else if (method.equals("OVERNIGHT")) {
-			cost = totalWeight * SystemConstants.SHIPPING_OVERNIGHT_RATE;
-			if (cost < SystemConstants.SHIPPING_OVERNIGHT_MIN)
-				cost = SystemConstants.SHIPPING_OVERNIGHT_MIN;
-		} else if (method.equals("PICKUP")) {
-			cost = 0;
-		} else {
-			cost = totalWeight * SystemConstants.SHIPPING_REGULAR_RATE;
+	private final Map<ShippingMethod, ShippingStrategy> shippingStrategies;
+
+	public ShippingCalculator() {
+		this.shippingStrategies = new EnumMap<>(ShippingMethod.class);
+		this.shippingStrategies.put(ShippingMethod.REGULAR, new RegularShipping());
+		this.shippingStrategies.put(ShippingMethod.EXPRESS, new ExpressShipping());
+		this.shippingStrategies.put(ShippingMethod.OVERNIGHT, new OvernightShipping());
+		this.shippingStrategies.put(ShippingMethod.PICKUP, new PickupShipping());
+	}
+
+	public double calculateShipping(ShippingMethod method, double totalWeight) {
+		ShippingStrategy strategy = shippingStrategies.get(method);
+		if (strategy == null) {
+			strategy = shippingStrategies.get(ShippingMethod.REGULAR);
 		}
-		return cost;
+		return strategy.calculateShippingCost(totalWeight);
 	}
 
 	public double calculateShippingForOrder(Order order, java.util.List<Product> productCatalog) {
@@ -37,7 +36,7 @@ public class ShippingCalculator {
 		return calculateShipping(order.getShippingMethod(), totalWeight);
 	}
 
-	public double calculateShippingDetailed(String method, double weight, String originCity, String destCity,
+	public double calculateShippingDetailed(ShippingMethod method, double weight, String originCity, String destCity,
 			String destCountry, boolean expedited, boolean insurance, double declaredValue) {
 		double base = calculateShipping(method, weight);
 
@@ -60,19 +59,11 @@ public class ShippingCalculator {
 		return base;
 	}
 
-	public int getEstimatedDeliveryDays(String method) {
-		if (method.equals("REGULAR")) {
-			return 5;
+	public int getEstimatedDeliveryDays(ShippingMethod method) {
+		ShippingStrategy strategy = shippingStrategies.get(method);
+		if (strategy == null) {
+			return SystemConstants.ESTIMATED_DELIVERY_DAYS_DEFAULT;
 		}
-		if (method.equals("EXPRESS")) {
-			return 2;
-		}
-		if (method.equals("OVERNIGHT")) {
-			return 1;
-		}
-		if (method.equals("PICKUP")) {
-			return 0;
-		}
-		return 7;
+		return strategy.getEstimatedDeliveryDays();
 	}
 }

@@ -19,7 +19,7 @@ public class Order {
     private double total;
 
     private String paymentType;
-    private String shippingMethod;
+    private ShippingMethod shippingMethod;
     private String status;
 
     private boolean isGift;
@@ -133,11 +133,11 @@ public class Order {
 		this.status = status;
 	}
 
-	public String getShippingMethod() {
+	public ShippingMethod getShippingMethod() {
 		return shippingMethod;
 	}
 
-	public void setShippingMethod(String shippingMethod) {
+	public void setShippingMethod(ShippingMethod shippingMethod) {
 		this.shippingMethod = shippingMethod;
 	}
 

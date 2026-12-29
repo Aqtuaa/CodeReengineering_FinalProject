@@ -6,13 +6,13 @@ public class OrderRequest {
 	private final int customerId;
 	private final Map<Integer, Integer> productQuantities;
 	private final String paymentType;
-	private final String shippingMethod;
+	private final ShippingMethod shippingMethod;
 	private final String couponCode;
 	private final boolean isGift;
 	private final String giftMessage;
 
 	public OrderRequest(int customerId, Map<Integer, Integer> productQuantities, String paymentType,
-			String shippingMethod, String couponCode, boolean isGift, String giftMessage) {
+			ShippingMethod shippingMethod, String couponCode, boolean isGift, String giftMessage) {
 		this.customerId = customerId;
 		this.productQuantities = productQuantities;
 		this.paymentType = paymentType;
@@ -34,7 +34,7 @@ public class OrderRequest {
 		return paymentType;
 	}
 
-	public String getShippingMethod() {
+	public ShippingMethod getShippingMethod() {
 		return shippingMethod;
 	}
 

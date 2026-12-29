@@ -22,7 +22,7 @@ public class OrderManager {
 	private Logger logger = new Logger("[ORDER]");
 	
 	public Order createOrder(int customerId, Map<Integer, Integer> productQuantities, String paymentType,
-			String shippingMethod, String couponCode, boolean isGift, String giftMessage) {
+			ShippingMethod shippingMethod, String couponCode, boolean isGift, String giftMessage) {
 		OrderRequest request = new OrderRequest(customerId, productQuantities, paymentType, shippingMethod, couponCode,
 				isGift, giftMessage);
 		return createOrder(request);
@@ -113,7 +113,7 @@ public class OrderManager {
 		return discountCalculator.calculateTotalDiscount(customer, subtotal, couponCode);
 	}
 
-	private double calculateFinalShipping(String shippingMethod, double totalWeight, String couponCode) {
+	private double calculateFinalShipping(ShippingMethod shippingMethod, double totalWeight, String couponCode) {
 		if (couponCode != null && couponCode.equals("FREESHIP")) {
 			return 0;
 		}
@@ -132,7 +132,7 @@ public class OrderManager {
 	}
 
 	private void finalizeOrder(Order order, Customer customer, double subtotal, double discount, double shipping,
-			double tax, double total, String paymentType, String shippingMethod, String couponCode, boolean isGift,
+			double tax, double total, String paymentType, ShippingMethod shippingMethod, String couponCode, boolean isGift,
 			String giftMessage) {
 		order.setSubtotal(subtotal);
 		order.setDiscount(discount);

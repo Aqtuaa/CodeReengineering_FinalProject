@@ -21,7 +21,7 @@ class InvoiceTest {
         order.setTax(9_900);
         order.setTotal(114_900);
         order.setPaymentType("CASH");
-        order.setShippingMethod("REGULAR");
+        order.setShippingMethod(ShippingMethod.REGULAR);
         order.setStatus("PAID");
         order.setGift(true);
         order.setGiftMessage("Enjoy!");

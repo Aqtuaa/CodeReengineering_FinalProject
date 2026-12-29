@@ -55,57 +55,57 @@ class OrderManagerTest {
 
 	@Test
 	void createOrder_invalidCustomerOrItems_returnsNull() {
-		assertNull(manager.createOrder(999, singleItem(102, 1), "CASH", "PICKUP", null, false, null));
-		assertNull(manager.createOrder(5, singleItem(102, 1), "CASH", "PICKUP", null, false, null));
-		assertNull(manager.createOrder(1, singleItem(102, 99), "CASH", "PICKUP", null, false, null));
+		assertNull(manager.createOrder(999, singleItem(102, 1), "CASH", ShippingMethod.PICKUP, null, false, null));
+		assertNull(manager.createOrder(5, singleItem(102, 1), "CASH", ShippingMethod.PICKUP, null, false, null));
+		assertNull(manager.createOrder(1, singleItem(102, 99), "CASH", ShippingMethod.PICKUP, null, false, null));
 	}
 
 	@Test
 	void createOrder_customerTypeDiscounts_matchLegacyRules() {
-		Order regOrder = manager.createOrder(1, singleItem(102, 1), "CASH", "PICKUP", null, false, null);
+		Order regOrder = manager.createOrder(1, singleItem(102, 1), "CASH", ShippingMethod.PICKUP, null, false, null);
 		assertEquals(0, regOrder.getDiscount());
 		assertEquals(111_000, regOrder.getTotal());
 
-		Order memOrder = manager.createOrder(2, singleItem(102, 1), "CASH", "PICKUP", null, false, null);
+		Order memOrder = manager.createOrder(2, singleItem(102, 1), "CASH", ShippingMethod.PICKUP, null, false, null);
 		assertEquals(5_000, memOrder.getDiscount());
 		assertEquals(105_450, memOrder.getTotal());
 
-		Order vipHigh = manager.createOrder(3, singleItem(101, 2), "CASH", "PICKUP", null, false, null);
+		Order vipHigh = manager.createOrder(3, singleItem(101, 2), "CASH", ShippingMethod.PICKUP, null, false, null);
 		assertEquals(300_000, vipHigh.getDiscount());
 
-		Order corpHigh = manager.createOrder(4, singleItem(101, 6), "CASH", "PICKUP", null, false, null);
+		Order corpHigh = manager.createOrder(4, singleItem(101, 6), "CASH", ShippingMethod.PICKUP, null, false, null);
 		assertEquals(720_000, corpHigh.getDiscount());
 	}
 
 	@Test
 	void createOrder_couponAndShipping_calculateCorrectly() {
-		Order d10 = manager.createOrder(1, singleItem(102, 1), "CASH", "REGULAR", "DISKON10", false, null);
+		Order d10 = manager.createOrder(1, singleItem(102, 1), "CASH", ShippingMethod.REGULAR, "DISKON10", false, null);
 		assertEquals(10_000, d10.getDiscount());
 		assertEquals(15_000, d10.getShipping());
 
-		Order freeship = manager.createOrder(1, singleItem(102, 1), "CASH", "EXPRESS", "FREESHIP", false, null);
+		Order freeship = manager.createOrder(1, singleItem(102, 1), "CASH", ShippingMethod.EXPRESS, "FREESHIP", false, null);
 		assertEquals(0, freeship.getShipping(), 0.01);
 	}
 
 	@Test
 	void createOrder_paymentOverLimit_returnsNullAndRestoresStock() {
-		assertNull(manager.createOrder(1, singleItem(103, 1), "E_WALLET", "PICKUP", null, false, null));
+		assertNull(manager.createOrder(1, singleItem(103, 1), "E_WALLET", ShippingMethod.PICKUP, null, false, null));
 		assertEquals(10, server.getStockQuantity());
 
-		assertNull(manager.createOrder(1, singleItem(103, 4), "CREDIT_CARD", "PICKUP", null, false, null));
+		assertNull(manager.createOrder(1, singleItem(103, 4), "CREDIT_CARD", ShippingMethod.PICKUP, null, false, null));
 		assertEquals(10, server.getStockQuantity());
 	}
 
 	@Test
 	void createOrder_unknownPaymentType_doesNotRestoreStock_legacyBug() {
 		// Mengunci bug legacy: paymentType tidak dikenal tidak mengembalikan stok
-		assertNull(manager.createOrder(1, singleItem(102, 1), "CRYPTO", "PICKUP", null, false, null));
+		assertNull(manager.createOrder(1, singleItem(102, 1), "CRYPTO", ShippingMethod.PICKUP, null, false, null));
 		assertEquals(9, mouse.getStockQuantity());
 	}
 
 	@Test
 	void createOrder_success_updatesCustomerAndStock() {
-		Order order = manager.createOrder(1, singleItem(102, 2), "CASH", "PICKUP", null, true, "Gift");
+		Order order = manager.createOrder(1, singleItem(102, 2), "CASH", ShippingMethod.PICKUP, null, true, "Gift");
 
 		assertNotNull(order);
 		assertEquals("PAID", order.getStatus());
@@ -116,21 +116,21 @@ class OrderManagerTest {
 
 	@Test
 	void cancelOrder_paidOrderRestoresStock_shippedOrderRejected() {
-		Order order = manager.createOrder(1, singleItem(102, 2), "CASH", "PICKUP", null, false, null);
+		Order order = manager.createOrder(1, singleItem(102, 2), "CASH", ShippingMethod.PICKUP, null, false, null);
 		assertTrue(manager.cancelOrder(order.getOrderId()));
 		assertEquals("CANCELLED", order.getStatus());
 		assertEquals(10, mouse.getStockQuantity());
 		assertEquals(0, regular.getTotalSpent(), 0.01);
 
-		Order shipped = manager.createOrder(1, singleItem(102, 1), "CASH", "PICKUP", null, false, null);
+		Order shipped = manager.createOrder(1, singleItem(102, 1), "CASH", ShippingMethod.PICKUP, null, false, null);
 		assertTrue(manager.shipOrder(shipped.getOrderId(), "TRK-001"));
 		assertFalse(manager.cancelOrder(shipped.getOrderId()));
 	}
 
 	@Test
 	void getCustomerTotalSpent_excludesCancelledOrders() {
-		Order paid = manager.createOrder(1, singleItem(102, 1), "CASH", "PICKUP", null, false, null);
-		Order cancelled = manager.createOrder(1, singleItem(102, 2), "CASH", "PICKUP", null, false, null);
+		Order paid = manager.createOrder(1, singleItem(102, 1), "CASH", ShippingMethod.PICKUP, null, false, null);
+		Order cancelled = manager.createOrder(1, singleItem(102, 2), "CASH", ShippingMethod.PICKUP, null, false, null);
 		manager.cancelOrder(cancelled.getOrderId());
 
 		assertEquals(paid.getTotal(), manager.getCustomerTotalSpent(1), 0.01);
