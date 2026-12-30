@@ -10,13 +10,14 @@ public class Customer {
 	private String name;
 	private String email;
 	private String phoneNumber;
+	private int loyaltyPoints = 0;
 
-	private Address address; 
+	private Address address;
 
 	private CustomerType customerType;
 
 	private double totalSpent;
-	private int yearJoined; 
+	private int yearJoined;
 	private boolean isActive;
 
 	private String notes;
@@ -159,10 +160,17 @@ public class Customer {
 	public List<Integer> getOrderHistory() {
 		return Collections.unmodifiableList(orderHistory);
 	}
-	
+
 	public void addOrderHistory(int orderId) {
 		orderHistory.add(orderId);
 	}
-	
-	
+
+	public int getLoyaltyPoints() {
+		return loyaltyPoints;
+	}
+
+	public void setLoyaltyPoints(int loyaltyPoints) {
+		this.loyaltyPoints = loyaltyPoints;
+	}
+
 }

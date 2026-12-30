@@ -2,10 +2,16 @@ package com.binus.legacystore.service;
 
 import com.binus.legacystore.model.*;
 import com.binus.legacystore.payment.*;
+import com.binus.legacystore.policy.CorporatePolicy;
+import com.binus.legacystore.policy.CustomerTierPolicy;
+import com.binus.legacystore.policy.MemberPolicy;
+import com.binus.legacystore.policy.RegularPolicy;
+import com.binus.legacystore.policy.VipPolicy;
 import com.binus.legacystore.shipping.*;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
@@ -24,6 +30,15 @@ public class OrderManager {
 
 	private EmailService emailService = new EmailService();
 	private Logger logger = new Logger("[ORDER]");
+	private final Map<CustomerType, CustomerTierPolicy> tierPolicies;
+
+	public OrderManager() {
+		this.tierPolicies = new EnumMap<>(CustomerType.class);
+		this.tierPolicies.put(CustomerType.REGULAR, new RegularPolicy());
+		this.tierPolicies.put(CustomerType.MEMBER, new MemberPolicy());
+		this.tierPolicies.put(CustomerType.VIP, new VipPolicy());
+		this.tierPolicies.put(CustomerType.CORPORATE, new CorporatePolicy());
+	}
 	
 	public Order createOrder(int customerId, Map<Integer, Integer> productQuantities, PaymentType paymentType,
 			ShippingMethod shippingMethod, String couponCode, boolean isGift, String giftMessage) {
@@ -151,10 +166,19 @@ public class OrderManager {
 
 		customer.setTotalSpent(customer.getTotalSpent() + total);
 		customer.addOrderHistory(order.getOrderId());
+		convertPoints(customer, subtotal);
 		orders.add(order);
 
 		emailService.sendOrderConfirmation(customer, order);
 		logger.log("Order created: " + order.getOrderId() + " for " + customer.getName());
+	}
+	
+	public void convertPoints(Customer c, double subtotal) {
+		CustomerTierPolicy policy = tierPolicies.get(c.getCustomerType());
+		if(policy == null) {
+			policy = tierPolicies.get(CustomerType.REGULAR);
+		}
+		policy.convertPoint(c, subtotal);
 	}
 
 	public void addCustomer(Customer c) {

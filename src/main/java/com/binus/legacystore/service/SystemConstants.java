@@ -56,4 +56,11 @@ public class SystemConstants {
 	public static final int ESTIMATED_DELIVERY_DAYS_OVERNIGHT = 1;
 	public static final int ESTIMATED_DELIVERY_DAYS_PICKUP = 0;
 	public static final int ESTIMATED_DELIVERY_DAYS_DEFAULT = 7;
+	
+	public static final double TOTAL_CONVERSION_POINTS = 10000;
+	public static final double REGULAR_CONVERSION_RATE = 1; 
+	public static final double MEMBER_CONVERSION_RATE = 1.5; 
+	public static final double VIP_CONVERSION_RATE = 2; 
+	public static final double CORPORATE_CONVERSION_RATE = 1.2; 
+	
 }
