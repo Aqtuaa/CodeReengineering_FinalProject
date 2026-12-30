@@ -27,6 +27,7 @@ public class OrderManager {
 	private InventoryManager inventoryManager = new InventoryManager(products);
 
 	private int nextOrderId = 1001;
+	private boolean doublePoints = false;
 
 	private EmailService emailService = new EmailService();
 	private Logger logger = new Logger("[ORDER]");
@@ -39,7 +40,7 @@ public class OrderManager {
 		this.tierPolicies.put(CustomerType.VIP, new VipPolicy());
 		this.tierPolicies.put(CustomerType.CORPORATE, new CorporatePolicy());
 	}
-	
+
 	public Order createOrder(int customerId, Map<Integer, Integer> productQuantities, PaymentType paymentType,
 			ShippingMethod shippingMethod, String couponCode, boolean isGift, String giftMessage) {
 		OrderRequest request = new OrderRequest(customerId, productQuantities, paymentType, shippingMethod, couponCode,
@@ -81,8 +82,8 @@ public class OrderManager {
 			return null;
 		}
 
-		finalizeOrder(order, customer, subtotal, discount, shipping, tax, total, request.getPaymentType(), request.getShippingMethod(),
-				request.getCouponCode(), request.isGift(), request.getGiftMessage());
+		finalizeOrder(order, customer, subtotal, discount, shipping, tax, total, request.getPaymentType(),
+				request.getShippingMethod(), request.getCouponCode(), request.isGift(), request.getGiftMessage());
 		return order;
 	}
 
@@ -150,8 +151,8 @@ public class OrderManager {
 	}
 
 	private void finalizeOrder(Order order, Customer customer, double subtotal, double discount, double shipping,
-			double tax, double total, PaymentType paymentType, ShippingMethod shippingMethod, String couponCode, boolean isGift,
-			String giftMessage) {
+			double tax, double total, PaymentType paymentType, ShippingMethod shippingMethod, String couponCode,
+			boolean isGift, String giftMessage) {
 		order.setSubtotal(subtotal);
 		order.setDiscount(discount);
 		order.setShipping(shipping);
@@ -172,14 +173,24 @@ public class OrderManager {
 		emailService.sendOrderConfirmation(customer, order);
 		logger.log("Order created: " + order.getOrderId() + " for " + customer.getName());
 	}
-	
+
 	public void convertPoints(Customer c, double subtotal) {
 		CustomerTierPolicy policy = tierPolicies.get(c.getCustomerType());
-		if(policy == null) {
+		if (policy == null) {
 			policy = tierPolicies.get(CustomerType.REGULAR);
 		}
-		int earnedPoints = (int) Math.floor(subtotal / SystemConstants.TOTAL_CONVERSION_POINTS * policy.getPointsRate());
+
+		int earnedPoints;
+		if (doublePoints) {
+			earnedPoints = (int) Math.floor(subtotal / SystemConstants.TOTAL_CONVERSION_POINTS * policy.getPointsRate()
+					* SystemConstants.DOUBLE_POINTS_MULTIPLIER);
+		} else {
+			earnedPoints = (int) Math
+					.floor(subtotal / SystemConstants.TOTAL_CONVERSION_POINTS * policy.getPointsRate());
+		}
+
 		c.setLoyaltyPoints(c.getLoyaltyPoints() + earnedPoints);
+
 	}
 
 	public void addCustomer(Customer c) {
@@ -274,5 +285,13 @@ public class OrderManager {
 			}
 		}
 		return total;
+	}
+
+	public boolean isDoublePoints() {
+		return doublePoints;
+	}
+
+	public void setDoublePoints(boolean doublePoints) {
+		this.doublePoints = doublePoints;
 	}
 }

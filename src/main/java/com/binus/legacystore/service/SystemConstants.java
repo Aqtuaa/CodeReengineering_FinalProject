@@ -63,4 +63,6 @@ public class SystemConstants {
 	public static final double VIP_CONVERSION_RATE = 2; 
 	public static final double CORPORATE_CONVERSION_RATE = 1.2; 
 	
+	public static final double DOUBLE_POINTS_MULTIPLIER = 2; 
+	
 }

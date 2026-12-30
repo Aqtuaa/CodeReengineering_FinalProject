@@ -55,4 +55,15 @@ class LoyaltyProgramTest {
 		manager.createOrder(4, Collections.singletonMap(102, 1), PaymentType.CASH, ShippingMethod.PICKUP, null, false, null);
 		assertEquals(12, corporate.getLoyaltyPoints());
 	}
+	
+	@Test
+	void doublePointsDays_doublesEarningRateForAllCustomerTypes() {
+		manager.setDoublePoints(true);
+
+		manager.createOrder(1, Collections.singletonMap(101, 1), PaymentType.CASH, ShippingMethod.PICKUP, null, false, null);
+		assertEquals(25, regular.getLoyaltyPoints());
+
+		manager.createOrder(2, Collections.singletonMap(102, 1), PaymentType.CASH, ShippingMethod.PICKUP, null, false, null);
+		assertEquals(30, member.getLoyaltyPoints());
+	}
 }
