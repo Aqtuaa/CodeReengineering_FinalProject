@@ -178,7 +178,8 @@ public class OrderManager {
 		if(policy == null) {
 			policy = tierPolicies.get(CustomerType.REGULAR);
 		}
-		policy.convertPoint(c, subtotal);
+		int earnedPoints = (int) Math.floor(subtotal / SystemConstants.TOTAL_CONVERSION_POINTS * policy.getPointsRate());
+		c.setLoyaltyPoints(c.getLoyaltyPoints() + earnedPoints);
 	}
 
 	public void addCustomer(Customer c) {

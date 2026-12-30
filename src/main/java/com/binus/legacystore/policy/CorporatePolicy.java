@@ -1,7 +1,6 @@
 package com.binus.legacystore.policy;
 
-import com.binus.legacystore.model.Customer;
-import com.binus.legacystore.service.*;
+import com.binus.legacystore.service.SystemConstants;
 
 public class CorporatePolicy implements CustomerTierPolicy {
 
@@ -14,8 +13,7 @@ public class CorporatePolicy implements CustomerTierPolicy {
 	}
 
 	@Override
-	public void convertPoint(Customer c, double subtotal) {
-		double earnedPoints = Math.floor(subtotal / SystemConstants.TOTAL_CONVERSION_POINTS * SystemConstants.CORPORATE_CONVERSION_RATE);
-		c.setLoyaltyPoints(c.getLoyaltyPoints() + (int) earnedPoints);
+	public double getPointsRate() {
+		return SystemConstants.CORPORATE_CONVERSION_RATE;
 	}
 }

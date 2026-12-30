@@ -1,7 +1,6 @@
 package com.binus.legacystore.policy;
 
-import com.binus.legacystore.model.Customer;
-import com.binus.legacystore.service.*;
+import com.binus.legacystore.service.SystemConstants;
 
 public class VipPolicy implements CustomerTierPolicy {
 
@@ -12,10 +11,9 @@ public class VipPolicy implements CustomerTierPolicy {
 		}
 		return subtotal * SystemConstants.VIP_DISCOUNT_RATE;
 	}
-	
+
 	@Override
-	public void convertPoint(Customer c, double subtotal) {
-		double earnedPoints = Math.floor(subtotal / SystemConstants.TOTAL_CONVERSION_POINTS * SystemConstants.VIP_CONVERSION_RATE);
-		c.setLoyaltyPoints(c.getLoyaltyPoints() + (int) earnedPoints);
+	public double getPointsRate() {
+		return SystemConstants.VIP_CONVERSION_RATE;
 	}
 }
