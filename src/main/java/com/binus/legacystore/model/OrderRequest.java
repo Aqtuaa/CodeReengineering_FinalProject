@@ -10,9 +10,10 @@ public class OrderRequest {
 	private final String couponCode;
 	private final boolean isGift;
 	private final String giftMessage;
+	private final int redeemedPoints;
 
 	public OrderRequest(int customerId, Map<Integer, Integer> productQuantities, PaymentType paymentType,
-			ShippingMethod shippingMethod, String couponCode, boolean isGift, String giftMessage) {
+			ShippingMethod shippingMethod, String couponCode, boolean isGift, String giftMessage, int redeemedPoints) {
 		this.customerId = customerId;
 		this.productQuantities = productQuantities;
 		this.paymentType = paymentType;
@@ -20,6 +21,7 @@ public class OrderRequest {
 		this.couponCode = couponCode;
 		this.isGift = isGift;
 		this.giftMessage = giftMessage;
+		this.redeemedPoints = redeemedPoints;
 	}
 
 	public int getCustomerId() {
@@ -48,6 +50,10 @@ public class OrderRequest {
 
 	public String getGiftMessage() {
 		return giftMessage;
+	}
+
+	public int getRedeemedPoints() {
+		return redeemedPoints;
 	}
 
 }

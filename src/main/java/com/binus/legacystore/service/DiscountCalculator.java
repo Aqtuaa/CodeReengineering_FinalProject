@@ -54,9 +54,13 @@ public class DiscountCalculator {
 		}
 		return 0;
 	}
+	
+	public double calculatePointsDiscount(Customer customer, int redeemedPoints) {
+		return redeemedPoints * SystemConstants.DISCOUNT_PER_POINTS;
+	}
 
-	public double calculateTotalDiscount(Customer customer, double subtotal, String couponCode) {
-		return calculateCustomerDiscount(customer, subtotal) + calculateCouponDiscount(couponCode, subtotal, customer);
+	public double calculateTotalDiscount(Customer customer, double subtotal, String couponCode, int redeemedPoints) {
+		return calculateCustomerDiscount(customer, subtotal) + calculateCouponDiscount(couponCode, subtotal, customer) + calculatePointsDiscount(customer, redeemedPoints);
 	}
 
 	public boolean isCouponValid(String couponCode) {

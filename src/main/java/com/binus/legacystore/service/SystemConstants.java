@@ -64,5 +64,7 @@ public class SystemConstants {
 	public static final double CORPORATE_CONVERSION_RATE = 1.2; 
 	
 	public static final double DOUBLE_POINTS_MULTIPLIER = 2; 
+	public static final double MAXIMUM_SUBTOTAL_RATE = 0.5;
+	public static final double DISCOUNT_PER_POINTS = 100;
 	
 }

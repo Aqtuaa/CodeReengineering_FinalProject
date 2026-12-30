@@ -39,6 +39,6 @@ class DiscountCalculatorTest {
         assertEquals(5_000, calculator.calculateCouponDiscount("CORPORATE5", 100_000, corporate), 0.01);
         assertEquals(0, calculator.calculateCouponDiscount("CORPORATE5", 100_000, regular), 0.01);
 
-        assertEquals(500_000, calculator.calculateTotalDiscount(vip, 2_000_000, "DISKON10"), 0.01);
+        assertEquals(500_000, calculator.calculateTotalDiscount(vip, 2_000_000, "DISKON10", 0), 0.01);
     }
 }

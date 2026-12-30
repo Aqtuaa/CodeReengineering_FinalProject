@@ -42,9 +42,9 @@ public class OrderManager {
 	}
 
 	public Order createOrder(int customerId, Map<Integer, Integer> productQuantities, PaymentType paymentType,
-			ShippingMethod shippingMethod, String couponCode, boolean isGift, String giftMessage) {
+			ShippingMethod shippingMethod, String couponCode, boolean isGift, String giftMessage, int redeemedPoints) {
 		OrderRequest request = new OrderRequest(customerId, productQuantities, paymentType, shippingMethod, couponCode,
-				isGift, giftMessage);
+				isGift, giftMessage, redeemedPoints);
 		return createOrder(request);
 	}
 
@@ -66,7 +66,13 @@ public class OrderManager {
 		}
 
 		double subtotal = order.calculateSubtotal();
-		double discount = calculateTotalDiscount(customer, subtotal, request.getCouponCode());
+		
+		if (!validRedeemedPoints(customer, subtotal, request.getRedeemedPoints())) {
+			return null;
+		}
+		
+		double discount = calculateTotalDiscount(customer, subtotal, request.getCouponCode(),
+				request.getRedeemedPoints());
 		double shipping = calculateFinalShipping(request.getShippingMethod(), totalWeight, request.getCouponCode());
 		double tax = (subtotal - discount) * SystemConstants.TAX_RATE;
 		double total = subtotal - discount + shipping + tax;
@@ -83,8 +89,26 @@ public class OrderManager {
 		}
 
 		finalizeOrder(order, customer, subtotal, discount, shipping, tax, total, request.getPaymentType(),
-				request.getShippingMethod(), request.getCouponCode(), request.isGift(), request.getGiftMessage());
+				request.getShippingMethod(), request.getCouponCode(), request.isGift(), request.getGiftMessage(), request.getRedeemedPoints());
 		return order;
+	}
+
+	private boolean validRedeemedPoints(Customer customer, double subtotal, int redeemedPoints) {
+		if (redeemedPoints > customer.getLoyaltyPoints()) {
+			logger.log("Loyalty Points not enough for order");
+			return false;
+		} else if (redeemedPoints > getMaxRedeemedPoints(customer, subtotal, redeemedPoints)) {
+			logger.log("Maximum Points to be Redeemed Exceeded (Max for this order: "
+					+ getMaxRedeemedPoints(customer, subtotal, redeemedPoints) + " points).");
+			return false;
+		} else {
+			return true;
+		}
+	}
+
+	private int getMaxRedeemedPoints(Customer customer, double subtotal, int redeemedPoints) {
+		return (int) Math.floor((subtotal * SystemConstants.MAXIMUM_SUBTOTAL_RATE)
+				/ SystemConstants.TOTAL_CONVERSION_POINTS * SystemConstants.DISCOUNT_PER_POINTS);
 	}
 
 	private Customer findValidCustomer(int customerId) {
@@ -129,8 +153,8 @@ public class OrderManager {
 		return totalWeight;
 	}
 
-	private double calculateTotalDiscount(Customer customer, double subtotal, String couponCode) {
-		return discountCalculator.calculateTotalDiscount(customer, subtotal, couponCode);
+	private double calculateTotalDiscount(Customer customer, double subtotal, String couponCode, int redeemedPoints) {
+		return discountCalculator.calculateTotalDiscount(customer, subtotal, couponCode, redeemedPoints);
 	}
 
 	private double calculateFinalShipping(ShippingMethod shippingMethod, double totalWeight, String couponCode) {
@@ -152,7 +176,7 @@ public class OrderManager {
 
 	private void finalizeOrder(Order order, Customer customer, double subtotal, double discount, double shipping,
 			double tax, double total, PaymentType paymentType, ShippingMethod shippingMethod, String couponCode,
-			boolean isGift, String giftMessage) {
+			boolean isGift, String giftMessage, int redeemedPoints) {
 		order.setSubtotal(subtotal);
 		order.setDiscount(discount);
 		order.setShipping(shipping);
@@ -167,6 +191,7 @@ public class OrderManager {
 
 		customer.setTotalSpent(customer.getTotalSpent() + total);
 		customer.addOrderHistory(order.getOrderId());
+		customer.setLoyaltyPoints(customer.getLoyaltyPoints() - redeemedPoints);
 		convertPoints(customer, subtotal);
 		orders.add(order);
 
