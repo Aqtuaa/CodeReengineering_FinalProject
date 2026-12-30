@@ -1,5 +1,8 @@
 package com.binus.legacystore;
 
+import com.binus.legacystore.model.*;
+import com.binus.legacystore.payment.*;
+
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

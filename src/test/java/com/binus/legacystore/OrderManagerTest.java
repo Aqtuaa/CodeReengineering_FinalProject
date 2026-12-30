@@ -1,5 +1,8 @@
 package com.binus.legacystore;
 
+import com.binus.legacystore.model.*;
+import com.binus.legacystore.service.*;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

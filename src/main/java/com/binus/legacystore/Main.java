@@ -1,5 +1,9 @@
 package com.binus.legacystore;
 
+import com.binus.legacystore.model.*;
+import com.binus.legacystore.report.*;
+import com.binus.legacystore.service.*;
+
 import java.util.HashMap;
 import java.util.Map;
 
