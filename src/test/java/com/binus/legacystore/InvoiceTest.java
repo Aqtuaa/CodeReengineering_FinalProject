@@ -25,7 +25,7 @@ class InvoiceTest {
         order.setTotal(114_900);
         order.setPaymentType(PaymentType.CASH);
         order.setShippingMethod(ShippingMethod.REGULAR);
-        order.setStatus("PAID");
+        order.setStatus(OrderStatus.PAID);
         order.setGift(true);
         order.setGiftMessage("Enjoy!");
 
@@ -61,7 +61,7 @@ class InvoiceTest {
         order.setTotal(111_000);
         order.setPaymentType(PaymentType.CASH);
         order.setShippingMethod(ShippingMethod.PICKUP);
-        order.setStatus("PAID");
+        order.setStatus(OrderStatus.PAID);
         order.setPointsEarned(30);
         order.setPointsRedeemed(1_000);
         order.addItem(new OrderItem(1, "Mouse", 2, 100_000));

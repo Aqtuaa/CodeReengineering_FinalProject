@@ -111,7 +111,7 @@ class OrderManagerTest {
 		Order order = manager.createOrder(1, singleItem(102, 2), PaymentType.CASH, ShippingMethod.PICKUP, null, true, "Gift", 0);
 
 		assertNotNull(order);
-		assertEquals("PAID", order.getStatus());
+		assertEquals(OrderStatus.PAID, order.getStatus());
 		assertEquals(8, mouse.getStockQuantity());
 		assertEquals(order.getTotal(), regular.getTotalSpent(), 0.01);
 		assertTrue(regular.getOrderHistory().contains(order.getOrderId()));
@@ -121,7 +121,7 @@ class OrderManagerTest {
 	void cancelOrder_paidOrderRestoresStock_shippedOrderRejected() {
 		Order order = manager.createOrder(1, singleItem(102, 2), PaymentType.CASH, ShippingMethod.PICKUP, null, false, null, 0);
 		assertTrue(manager.cancelOrder(order.getOrderId()));
-		assertEquals("CANCELLED", order.getStatus());
+		assertEquals(OrderStatus.CANCELLED, order.getStatus());
 		assertEquals(10, mouse.getStockQuantity());
 		assertEquals(0, regular.getTotalSpent(), 0.01);
 

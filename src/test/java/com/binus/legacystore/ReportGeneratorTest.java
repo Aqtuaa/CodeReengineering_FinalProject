@@ -22,7 +22,7 @@ class ReportGeneratorTest {
 
         Order paid = new Order();
         paid.setOrderId(1001);
-        paid.setStatus("PAID");
+        paid.setStatus(OrderStatus.PAID);
         paid.setTotal(200_000);
         paid.setDiscount(10_000);
         paid.setTax(20_000);
@@ -30,7 +30,7 @@ class ReportGeneratorTest {
 
         Order cancelled = new Order();
         cancelled.setOrderId(1002);
-        cancelled.setStatus("CANCELLED");
+        cancelled.setStatus(OrderStatus.CANCELLED);
         cancelled.setTotal(500_000);
 
         Product outOfStock = new Product(1, "SoldOut", 50_000, 1, 1.0, 0);

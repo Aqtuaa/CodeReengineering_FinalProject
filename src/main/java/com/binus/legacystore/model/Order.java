@@ -20,7 +20,7 @@ public class Order {
 
     private PaymentType paymentType;
     private ShippingMethod shippingMethod;
-    private String status;
+    private OrderStatus status;
 
     private boolean isGift;
     private String giftMessage;
@@ -40,7 +40,7 @@ public class Order {
 
     public Order() {
         this.setOrderDate(new Date());
-        this.setStatus("PENDING");
+        this.setStatus(OrderStatus.PENDING);
     }
     
     public double calculateSubtotal() {
@@ -128,11 +128,11 @@ public class Order {
 		this.isGift = isGift;
 	}
 
-	public String getStatus() {
+	public OrderStatus getStatus() {
 		return status;
 	}
 
-	public void setStatus(String status) {
+	public void setStatus(OrderStatus status) {
 		this.status = status;
 	}
 

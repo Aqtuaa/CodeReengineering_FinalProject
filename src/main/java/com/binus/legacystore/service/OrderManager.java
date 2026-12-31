@@ -190,7 +190,7 @@ public class OrderManager {
 		order.setPaymentType(paymentType);
 		order.setShippingMethod(shippingMethod);
 		order.setCouponCode(couponCode);
-		order.setStatus("PAID");
+		order.setStatus(OrderStatus.PAID);
 		order.setGift(isGift);
 		order.setGiftMessage(giftMessage);
 
@@ -257,7 +257,7 @@ public class OrderManager {
 			logger.log("Order not found: " + orderId);
 			return false;
 		}
-		if (order.getStatus().equals("SHIPPED") || order.getStatus().equals("DELIVERED")) {
+		if (order.getStatus() == OrderStatus.SHIPPED || order.getStatus() == OrderStatus.DELIVERED) {
 			logger.log("Cannot cancel order in status: " + order.getStatus());
 			return false;
 		}
@@ -272,7 +272,7 @@ public class OrderManager {
 			c.setTotalPointsRedeemed(c.getTotalPointsRedeemed() - order.getPointsRedeemed());
 		}
 
-		order.setStatus("CANCELLED");
+		order.setStatus(OrderStatus.CANCELLED);
 		logger.log("Order cancelled: " + orderId);
 		return true;
 	}
@@ -281,11 +281,11 @@ public class OrderManager {
 		Order order = findOrder(orderId);
 		if (order == null)
 			return false;
-		if (!order.getStatus().equals("PAID")) {
+		if (order.getStatus() != OrderStatus.PAID) {
 			logger.log("Order not in PAID status: " + orderId);
 			return false;
 		}
-		order.setStatus("SHIPPED");
+		order.setStatus(OrderStatus.SHIPPED);
 		order.setTrackingNumber(trackingNumber);
 		order.setShippedDate(new java.util.Date());
 		Customer c = findCustomer(order.getCustomerId());
@@ -313,7 +313,7 @@ public class OrderManager {
 			return 0;
 		double total = 0;
 		for (Order o : orders) {
-			if (o.getCustomerId() == customerId && !o.getStatus().equals("CANCELLED")) {
+			if (o.getCustomerId() == customerId && o.getStatus() != OrderStatus.CANCELLED) {
 				total += o.getTotal();
 			}
 		}

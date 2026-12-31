@@ -27,7 +27,7 @@ public class SalesReport extends BaseReportTemplate {
 		int orderCount = 0;
 
 		for (Order o : orders) {
-			if (!o.getStatus().equals("CANCELLED")) {
+			if (o.getStatus() != OrderStatus.CANCELLED) {
 				totalSales += o.getTotal();
 				totalDiscount += o.getDiscount();
 				totalTax += o.getTax();
