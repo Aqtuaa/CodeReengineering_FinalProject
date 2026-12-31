@@ -53,4 +53,24 @@ class ReportGeneratorTest {
         assertTrue(inventory.contains("Low Stock (<10): 1"));
         assertTrue(inventory.contains("Total Inventory Value: Rp 500000.0"));
     }
+
+    @Test
+    void generateLoyaltyReport_listsActiveCustomersWithLifetimePoints() {
+        Customer active = new Customer(1, "Alice", "alice@mail.com", CustomerType.MEMBER);
+        active.setLoyaltyPoints(520);
+        active.setTotalPointsEarned(20);
+        active.setTotalPointsRedeemed(1_000);
+
+        Customer inactive = new Customer(2, "Eve", "eve@mail.com", CustomerType.REGULAR);
+        inactive.setActive(false);
+        inactive.setLoyaltyPoints(300);
+
+        String report = generator.generateLoyaltyReport(Arrays.asList(active, inactive));
+        assertTrue(report.contains("LOYALTY REPORT"));
+        assertTrue(report.contains("Alice"));
+        assertTrue(report.contains("Balance: 520"));
+        assertTrue(report.contains("Earned: 20"));
+        assertTrue(report.contains("Redeemed: 1000"));
+        assertFalse(report.contains("Eve"));
+    }
 }
