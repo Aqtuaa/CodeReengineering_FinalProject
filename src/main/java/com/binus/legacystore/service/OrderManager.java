@@ -197,30 +197,28 @@ public class OrderManager {
 		customer.setTotalSpent(customer.getTotalSpent() + total);
 		customer.addOrderHistory(order.getOrderId());
 		customer.setLoyaltyPoints(customer.getLoyaltyPoints() - redeemedPoints);
-		convertPoints(customer, subtotal);
+		int earnedPoints = convertPoints(customer, subtotal);
+		order.setPointsEarned(earnedPoints);
+		order.setPointsRedeemed(redeemedPoints);
 		orders.add(order);
 
 		emailService.sendOrderConfirmation(customer, order);
 		logger.log("Order created: " + order.getOrderId() + " for " + customer.getName());
 	}
 
-	public void convertPoints(Customer c, double subtotal) {
+	public int convertPoints(Customer c, double subtotal) {
 		CustomerTierPolicy policy = tierPolicies.get(c.getCustomerType());
 		if (policy == null) {
 			policy = tierPolicies.get(CustomerType.REGULAR);
 		}
 
-		int earnedPoints;
+		double rate = policy.getPointsRate();
 		if (doublePoints) {
-			earnedPoints = (int) Math.floor(subtotal / SystemConstants.TOTAL_CONVERSION_POINTS * policy.getPointsRate()
-					* SystemConstants.DOUBLE_POINTS_MULTIPLIER);
-		} else {
-			earnedPoints = (int) Math
-					.floor(subtotal / SystemConstants.TOTAL_CONVERSION_POINTS * policy.getPointsRate());
+			rate *= SystemConstants.DOUBLE_POINTS_MULTIPLIER;
 		}
-
+		int earnedPoints = (int) Math.floor(subtotal / SystemConstants.TOTAL_CONVERSION_POINTS * rate);
 		c.setLoyaltyPoints(c.getLoyaltyPoints() + earnedPoints);
-
+		return earnedPoints;
 	}
 
 	public void addCustomer(Customer c) {

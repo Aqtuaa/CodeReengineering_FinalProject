@@ -32,6 +32,9 @@ public class Order {
 
     private String couponCode;
 
+    private int pointsEarned;
+    private int pointsRedeemed;
+
     private String salesPersonId;
     private String internalNotes;
 
@@ -220,6 +223,20 @@ public class Order {
 	public void setOrderId(int orderId) {
 		this.orderId = orderId;
 	}
-	
-	
+
+	public int getPointsEarned() {
+		return pointsEarned;
+	}
+
+	public void setPointsEarned(int pointsEarned) {
+		this.pointsEarned = pointsEarned;
+	}
+
+	public int getPointsRedeemed() {
+		return pointsRedeemed;
+	}
+
+	public void setPointsRedeemed(int pointsRedeemed) {
+		this.pointsRedeemed = pointsRedeemed;
+	}
 }
