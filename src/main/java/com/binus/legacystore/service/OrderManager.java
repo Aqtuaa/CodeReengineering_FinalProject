@@ -265,6 +265,7 @@ public class OrderManager {
 		Customer c = findCustomer(order.getCustomerId());
 		if (c != null) {
 			c.setTotalSpent(c.getTotalSpent() - order.getTotal());
+			c.setLoyaltyPoints(c.getLoyaltyPoints() - order.getPointsEarned() + order.getPointsRedeemed());
 		}
 
 		order.setStatus("CANCELLED");
