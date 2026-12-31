@@ -68,6 +68,7 @@ public class OrderManager {
 		double subtotal = order.calculateSubtotal();
 		
 		if (!validRedeemedPoints(customer, subtotal, request.getRedeemedPoints())) {
+			restoreOrderStock(order);
 			return null;
 		}
 		
@@ -94,19 +95,23 @@ public class OrderManager {
 	}
 
 	private boolean validRedeemedPoints(Customer customer, double subtotal, int redeemedPoints) {
+		if (redeemedPoints < 0) {
+			logger.log("Redeemed points cannot be negative");
+			return false;
+		}
 		if (redeemedPoints > customer.getLoyaltyPoints()) {
 			logger.log("Loyalty Points not enough for order");
 			return false;
-		} else if (redeemedPoints > getMaxRedeemedPoints(customer, subtotal, redeemedPoints)) {
-			logger.log("Maximum Points to be Redeemed Exceeded (Max for this order: "
-					+ getMaxRedeemedPoints(customer, subtotal, redeemedPoints) + " points).");
-			return false;
-		} else {
-			return true;
 		}
+		int maxPoints = getMaxRedeemedPoints(subtotal);
+		if (redeemedPoints > maxPoints) {
+			logger.log("Maximum Points to be Redeemed Exceeded (Max for this order: " + maxPoints + " points).");
+			return false;
+		}
+		return true;
 	}
 
-	private int getMaxRedeemedPoints(Customer customer, double subtotal, int redeemedPoints) {
+	private int getMaxRedeemedPoints(double subtotal) {
 		return (int) Math.floor((subtotal * SystemConstants.MAXIMUM_SUBTOTAL_RATE)
 				/ SystemConstants.TOTAL_CONVERSION_POINTS * SystemConstants.DISCOUNT_PER_POINTS);
 	}
