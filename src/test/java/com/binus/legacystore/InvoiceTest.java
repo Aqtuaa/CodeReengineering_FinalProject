@@ -46,4 +46,28 @@ class InvoiceTest {
         assertTrue(rcp.contains("Mouse x1 = Rp 100000.0"));
         assertTrue(rcp.contains("TOTAL: Rp 114900.0"));
     }
+
+    @Test
+    void generateInvoice_displaysPointsEarnedAndRedeemed() {
+        Customer member = new Customer(2, "Bob", "bob@mail.com", CustomerType.MEMBER);
+        member.setAddress(new Address("Jl. Thamrin 1", "Jakarta", "10310", "Indonesia"));
+
+        Order order = new Order();
+        order.setOrderId(1002);
+        order.setSubtotal(200_000);
+        order.setDiscount(100_000);
+        order.setShipping(0);
+        order.setTax(11_000);
+        order.setTotal(111_000);
+        order.setPaymentType(PaymentType.CASH);
+        order.setShippingMethod(ShippingMethod.PICKUP);
+        order.setStatus("PAID");
+        order.setPointsEarned(30);
+        order.setPointsRedeemed(1_000);
+        order.addItem(new OrderItem(1, "Mouse", 2, 100_000));
+
+        String inv = invoice.generateInvoice(order, member);
+        assertTrue(inv.contains("Points Earned: 30"));
+        assertTrue(inv.contains("Points Redeemed: 1000"));
+    }
 }
