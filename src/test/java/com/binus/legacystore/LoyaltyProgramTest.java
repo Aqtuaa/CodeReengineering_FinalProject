@@ -109,5 +109,17 @@ class LoyaltyProgramTest {
 		assertNull(manager.createOrder(req));
 		assertEquals(1_000, regular.getLoyaltyPoints());
 	}
-	
+
+	@Test
+	void cancelOrder_revokesEarnedPointsAndRestoresRedeemedPoints() {
+		regular.setLoyaltyPoints(1_500);
+
+		OrderRequest req = new OrderRequest(
+				1, Collections.singletonMap(102, 2), PaymentType.CASH, ShippingMethod.PICKUP, null, false, null, 1_000);
+		Order order = manager.createOrder(req);
+		assertEquals(520, regular.getLoyaltyPoints());
+
+		assertTrue(manager.cancelOrder(order.getOrderId()));
+		assertEquals(1_500, regular.getLoyaltyPoints());
+	}
 }

@@ -11,6 +11,8 @@ public class Customer {
 	private String email;
 	private String phoneNumber;
 	private int loyaltyPoints = 0;
+	private int totalPointsEarned = 0;
+	private int totalPointsRedeemed = 0;
 
 	private Address address;
 
@@ -171,6 +173,22 @@ public class Customer {
 
 	public void setLoyaltyPoints(int loyaltyPoints) {
 		this.loyaltyPoints = loyaltyPoints;
+	}
+
+	public int getTotalPointsEarned() {
+		return totalPointsEarned;
+	}
+
+	public void setTotalPointsEarned(int totalPointsEarned) {
+		this.totalPointsEarned = totalPointsEarned;
+	}
+
+	public int getTotalPointsRedeemed() {
+		return totalPointsRedeemed;
+	}
+
+	public void setTotalPointsRedeemed(int totalPointsRedeemed) {
+		this.totalPointsRedeemed = totalPointsRedeemed;
 	}
 
 }

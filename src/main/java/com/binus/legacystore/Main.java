@@ -84,5 +84,6 @@ public class Main {
         System.out.println(rg.generateSalesReport(manager.getAllOrders(), manager.getAllCustomers()));
         System.out.println(rg.generateCustomerReport(manager.getAllCustomers(), manager.getAllOrders()));
         System.out.println(rg.generateInventoryReport(manager.getAllProducts()));
+        System.out.println(rg.generateLoyaltyReport(manager.getAllCustomers()));
     }
 }

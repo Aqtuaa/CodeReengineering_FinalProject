@@ -197,7 +197,9 @@ public class OrderManager {
 		customer.setTotalSpent(customer.getTotalSpent() + total);
 		customer.addOrderHistory(order.getOrderId());
 		customer.setLoyaltyPoints(customer.getLoyaltyPoints() - redeemedPoints);
+		customer.setTotalPointsRedeemed(customer.getTotalPointsRedeemed() + redeemedPoints);
 		int earnedPoints = convertPoints(customer, subtotal);
+		customer.setTotalPointsEarned(customer.getTotalPointsEarned() + earnedPoints);
 		order.setPointsEarned(earnedPoints);
 		order.setPointsRedeemed(redeemedPoints);
 		orders.add(order);
@@ -266,6 +268,8 @@ public class OrderManager {
 		if (c != null) {
 			c.setTotalSpent(c.getTotalSpent() - order.getTotal());
 			c.setLoyaltyPoints(c.getLoyaltyPoints() - order.getPointsEarned() + order.getPointsRedeemed());
+			c.setTotalPointsEarned(c.getTotalPointsEarned() - order.getPointsEarned());
+			c.setTotalPointsRedeemed(c.getTotalPointsRedeemed() - order.getPointsRedeemed());
 		}
 
 		order.setStatus("CANCELLED");

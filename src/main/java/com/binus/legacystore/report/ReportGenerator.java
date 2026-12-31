@@ -17,4 +17,8 @@ public class ReportGenerator {
 	public String generateInventoryReport(List<Product> products) {
 		return new InventoryReport(products).generate();
 	}
+
+	public String generateLoyaltyReport(List<Customer> customers) {
+		return new LoyaltyReport(customers).generate();
+	}
 }
